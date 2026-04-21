@@ -1,0 +1,92 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Grand Plaza Hotel Booking</title>
+    <style>
+        body {
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Grand Plaza Hotel</h1>
+</header>
+
+<div class="container">
+
+    <!-- Room 1 -->
+    <div class="room">
+        <h2>Deluxe Room</h2>
+        <div class="carousel">
+            <img src="C:\Users\Aman Mohammad\OneDrive\Desktop\hotel 1.jpeg"height="300px"width="300px">
+        </div>
+        <ul>
+            <li>Free WiFi</li>
+            <li>AC</li>
+            <li>TV</li>
+        </ul>
+        <p class="price">₹2000 per night</p>
+    </div>
+
+    <!-- Room 2 -->
+    <div class="room">
+        <h2>Suite Room</h2>
+        <div class="carousel">
+            <img src="C:\Users\Aman Mohammad\OneDrive\Desktop\hotel  2.jpeg"height="300"width="300">
+        </div>
+        <ul>
+            <li>Free WiFi</li>
+            <li>AC</li>
+            <li>TV</li>
+            <li>Mini Bar</li>
+        </ul>
+        <p class="price">₹4000 per night</p>
+    </div>
+
+    <!-- Booking Form -->
+    <div class="room">
+        <h2>Book Your Stay</h2>
+
+        <label>Check-in:</label>
+        <input type="date" id="checkin">
+
+        <label>Check-out:</label>
+        <input type="date" id="checkout">
+
+        <label>Room Type:</label>
+        <select id="roomType">
+            <option value="2000">Deluxe</option>
+            <option value="4000">Suite</option>
+        </select>
+
+        <br>
+
+        <button onclick="calculatePrice()">Calculate Price</button>
+
+        <p id="total"></p>
+
+        <button>Book Now</button>
+    </div>
+
+</div>
+
+<script>
+function calculatePrice() {
+    let checkin = new Date(document.getElementById("checkin").value);
+    let checkout = new Date(document.getElementById("checkout").value);
+    let pricePerNight = document.getElementById("roomType").value;
+
+    let timeDiff = checkout - checkin;
+    let days = timeDiff / (1000 * 3600 * 24);
+
+    if (days > 0) {
+        let total = days * pricePerNight;
+        document.getElementById("total").innerHTML = "Total Price: ₹" + total;
+    } else {
+        document.getElementById("total").innerHTML = "Please select valid dates.";
+    }
+}
+</script>
+
+</body>
+</html>
